@@ -1,9 +1,9 @@
 # Avinash Chauhan | Quantitative Strategist Portfolio
 
-Welcome to the repository for my personal portfolio and technical blog. 
+Welcome to the repository for my personal portfolio and technical blog.
 
 ## Overview
-This site showcases my academic research, mathematical modeling, and algorithmic problem-solving projects. I am a BS-MS student specializing in i2 Mathematics at IISER Thiruvananthapuram, with a strong focus on quantitative finance, game theory, and classical-quantum hybrid models.
+This site showcases my academic research, mathematical modelling, and algorithmic problem-solving projects. I am a BS-MS student specialising in Integrated Mathematics (i2) at IISER Thiruvananthapuram, with a strong focus on quantitative finance, game theory, and classical-quantum hybrid models.
 
 ## Tech Stack
 * **Framework:** [Astro](https://astro.build/)
@@ -23,3 +23,4 @@ To run this project locally, clone the repository and execute the following comm
 ```bash
 pnpm install
 pnpm run dev
+```
