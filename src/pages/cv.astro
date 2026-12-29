@@ -3,13 +3,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import TimeLineElement from "../components/cv/TimeLine.astro";
 ---
 
-<BaseLayout title="Resume" sideBarActiveItemID="cv">
-  <div class="mb-5 hero-entrance">
-    <div class="text-3xl w-full font-bold gradient-text">Profile</div>
+<BaseLayout title="CV | Avinash Chauhan" sideBarActiveItemID="cv">
+  <div class="mb-5">
+    <div class="text-3xl w-full font-bold gradient-text">Research interests</div>
   </div>
 
-  <div class="mb-10 text-justify hero-entrance" style="animation-delay: 0.1s">
-    I am an undergraduate researcher at IISER Thiruvananthapuram pursuing a BS-MS in i2 Mathematics. My academic and technical foundation lies at the intersection of Stochastic Processes, Optimization, and Reinforcement Learning. I am deeply focused on bridging rigorous mathematical frameworks with corporate business applications, specifically leveraging my background for High-Frequency Trading (HFT) modeling, quantitative finance, and robust market-making strategies.
+  <div class="mb-10">
+    Physics-informed neural networks, reinforcement learning and stochastic control, and constraint-based models of microbial communities.
   </div>
 
   <div class="mb-5">
@@ -18,97 +18,80 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
 
   <div class="time-line-container grid gap-4 mb-10">
     <TimeLineElement
-      title="BS-MS in Mathematics (Major: i2 Mathematics)"
-      subtitle="August 2023 to May 2028 at IISER Thiruvananthapuram, Kerala, India"
+      title="BS-MS Dual Degree in Mathematical Sciences"
+      subtitle="August 2023 to May 2028, IISER Thiruvananthapuram, India"
     >
-      GPA: 7.21/10.0. Honors: PM Yasasvi Scholar for Academic Excellence (Awarded from 2nd Year). Coursework includes Numerical Analysis, ODEs, Probability, Linear Algebra, and Optimization.
+      PM-YASASVI Scholar. Qualified GATE 2026 in Data Science and AI (All India Rank 3144). Courses include ordinary and partial differential equations, numerical analysis, probability and stochastic processes, optimization and machine learning.
     </TimeLineElement>
     <TimeLineElement
-      title="Higher Secondary Education (Science)"
-      subtitle="August 2020 to May 2022 at Gyan Deep Sr. Sec. Public School, Uttar Pradesh, India"
+      title="Higher Secondary Education (CBSE, Science)"
+      subtitle="August 2020 to May 2022, Gyan Deep Sr. Sec. Public School, Uttar Pradesh, India"
     >
-      Percentage: 95.4%.
+      95.4%.
     </TimeLineElement>
   </div>
 
   <div class="mb-5">
-    <div class="text-3xl w-full font-bold gradient-text">Experience & Research</div>
-  </div>
-
-  <div class="time-line-container mb-10">
-    <TimeLineElement
-      title="Summer Research Intern | Wadhwani School of Data Science and AI (WSAI)"
-      subtitle="Summer 2026 at IIT Madras, Chennai, India"
-    >
-      Conducted computational research titled "Discerning ecological behaviour and interactions of minimal reactomes of the human gut," applying advanced data science methodologies to biological systems.
-    </TimeLineElement>
-    <TimeLineElement
-      title="Reinforcement Learning for Market Making"
-      subtitle="February 2026 to March 2026 (Independent Project)"
-    >
-      Engineered a Soft Actor-Critic (SAC) agent to optimize bid-ask spreads in a simulated Limit Order Book (LOB). Modeled inventory risk using asymmetric reward functions to manage stochastic price volatility. Benchmarked performance against classical Avellaneda-Stoikov strategies, achieving superior risk-adjusted returns.
-    </TimeLineElement>
-    <TimeLineElement
-      title="Game Theory Reading Project"
-      subtitle="December 2025 to January 2026 at IISER TVM"
-    >
-      Analyzed strategic decision-making and Nash equilibria in multi-agent competitive environments under the supervision of Prof. Sheetal. Explored payoff matrices and mathematical modeling of strategic interactions in economic contexts.
-    </TimeLineElement>
-    <TimeLineElement
-      title="Classical-Quantum Hybrid Classifier"
-      subtitle="October 2024 to November 2024 (Independent Project)"
-    >
-      Developed a novel hybrid protocol utilizing PCA and K-Means for reference centroid selection. Implemented a UUt quantum circuit to measure state overlap probability for non-linear classification, optimizing decision rules for near-term quantum hardware.
-    </TimeLineElement>
-  </div>
-
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold gradient-text">Certifications & Conferences</div>
+    <div class="text-3xl w-full font-bold gradient-text">Papers</div>
   </div>
 
   <ul class="list-disc mx-6 mb-10 grid gap-2">
-    <li>
-      <a href="#" target="_blank"> Mastering Deep Learning | IIM Bangalore (SWAYAM) - Jan 2025</a>
-    </li>
-    <li>
-      <a href="#" target="_blank"> Intl. Conference on Computational & Applied Math - Dec 2025</a>
-    </li>
-    <li>
-      <a href="#" target="_blank"> AI & ML Workshops | Deloitte, WEKA, IIT Madras - 2024-2025</a>
-    </li>
+    <li>Avinash Chauhan. "When Does Deep Reinforcement Learning Beat Closed-Form Market Making? Misspecification, Competition, and a Bitcoin Replay." Preprint, 2026. <a class="link" href="https://ssrn.com/abstract=7765341" target="_blank">SSRN 7765341</a></li>
+    <li>Avinash Chauhan. Policy gradient methods with heavy-tailed inputs in operations control. In preparation.</li>
+    <li>Sandhya Vasudevan, Avinash Chauhan and Karthik Raman. "Discerning ecological behaviour and interactions of minimal reactomes of the human gut." In preparation.</li>
   </ul>
 
   <div class="mb-5">
-    <div class="text-3xl w-full font-bold gradient-text">Technical Skills</div>
+    <div class="text-3xl w-full font-bold gradient-text">Research experience</div>
+  </div>
+
+  <div class="time-line-container grid gap-4 mb-10">
+    <TimeLineElement
+      title="Major project: PINNs on moving boundaries"
+      subtitle="From January 2027, IISER Thiruvananthapuram"
+    >
+      I will study how the choice and weights of the training points affect the accuracy of physics-informed neural networks when the domain changes with time.
+    </TimeLineElement>
+    <TimeLineElement
+      title="Summer Research Intern, Wadhwani School of Data Science and AI"
+      subtitle="May to July 2026, IIT Madras, supervised by Prof. Karthik Raman"
+    >
+      I analysed 52 gut bacteria models from the AGORA2 database and their 1,326 pairs, and modified the MinReact and pFBA code used to reduce them. Selected for a lightning talk at the WSAI Interns Day 2026.
+    </TimeLineElement>
+    <TimeLineElement
+      title="Reinforcement learning for market making"
+      subtitle="February to December 2026, independent project"
+    >
+      I built a simulator, computed its exact best strategy by dynamic programming, and compared PPO and SAC with it and with the standard formulas.
+    </TimeLineElement>
+    <TimeLineElement
+      title="Reading project in game theory"
+      subtitle="December 2025 to January 2026, supervised by Prof. Sheetal Dharmatti"
+    >
+      Nash equilibria, dominance and minimax theorems, with a short report.
+    </TimeLineElement>
+  </div>
+
+  <div class="mb-5">
+    <div class="text-3xl w-full font-bold gradient-text">Technical skills</div>
   </div>
 
   <div class="flex flex-wrap mx-2 mb-10">
     <span class="skill-chip">Python</span>
-    <span class="skill-chip">SQL</span>
-    <span class="skill-chip">R</span>
-    <span class="skill-chip">C++</span>
-    <span class="skill-chip">LaTeX</span>
     <span class="skill-chip">PyTorch</span>
+    <span class="skill-chip">Stable-Baselines3</span>
     <span class="skill-chip">TensorFlow</span>
-    <span class="skill-chip">PennyLane</span>
-    <span class="skill-chip">Scikit-Learn</span>
-    <span class="skill-chip">Pandas</span>
-    <span class="skill-chip">NumPy</span>
-    <span class="skill-chip">Deep RL (SAC)</span>
-    <span class="skill-chip">Quantum ML</span>
-    <span class="skill-chip">Git / GitHub</span>
-    <span class="skill-chip">Jupyter / VS Code</span>
+    <span class="skill-chip">scikit-learn</span>
+    <span class="skill-chip">NumPy / SciPy</span>
+    <span class="skill-chip">MATLAB</span>
+    <span class="skill-chip">COBRA Toolbox</span>
+    <span class="skill-chip">Qiskit</span>
+    <span class="skill-chip">C++</span>
+    <span class="skill-chip">R</span>
+    <span class="skill-chip">SQL</span>
+    <span class="skill-chip">LaTeX</span>
+    <span class="skill-chip">Git</span>
   </div>
-
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold gradient-text">Interests & Pursuits</div>
-  </div>
-
-  <ul class="list-disc mx-6 mb-10 grid gap-2">
-    <li><strong>Horology & Mechanical Engineering:</strong> Researching high-end watch collections, deployment clasp mechanisms, and precision mechanics.</li>
-    <li><strong>Behavioral Strategy & Corporate Communication:</strong> Analyzing public speaking eloquence, language acquisition, and high-level corporate business strategies.</li>
-    <li><strong>Quantitative Personal Finance:</strong> Tracking active systematic investment plans (SIPs) and analyzing diverse financial instruments and equity markets.</li>
-  </ul>
 </BaseLayout>
 
 <script>

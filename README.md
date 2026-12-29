@@ -1,26 +1,14 @@
-# Avinash Chauhan | Quantitative Strategist Portfolio
+# avinash-chauhan-oss.github.io
 
-Welcome to the repository for my personal portfolio and technical blog.
+The source of my personal website, [avinash-chauhan-oss.github.io](https://avinash-chauhan-oss.github.io). It covers my research in scientific machine learning, reinforcement learning and computational biology.
 
-## Overview
-This site showcases my academic research, mathematical modelling, and algorithmic problem-solving projects. I am a BS-MS student specialising in Integrated Mathematics (i2) at IISER Thiruvananthapuram, with a strong focus on quantitative finance, game theory, and classical-quantum hybrid models.
+Built with [Astro](https://astro.build/), TailwindCSS and DaisyUI, and published with GitHub Pages.
 
-## Tech Stack
-* **Framework:** [Astro](https://astro.build/)
-* **Styling:** TailwindCSS / DaisyUI
-* **Deployment:** GitHub Pages (via GitHub Actions)
-* **Package Manager:** pnpm
-
-## Featured Projects
-* Market Making with Reinforcement Learning (Soft Actor-Critic)
-* Classical-Quantum Hybrid Classifier (PennyLane)
-* Quantitative Alpha Development (WorldQuant BRAIN)
-* Lotka-Volterra Population Dynamics
-
-## Local Development
-To run this project locally, clone the repository and execute the following commands:
+## Run it locally
 
 ```bash
 pnpm install
 pnpm run dev
 ```
+
+The project list is in `src/data/projects.ts`, and the posts are in `src/content/blog/`.
