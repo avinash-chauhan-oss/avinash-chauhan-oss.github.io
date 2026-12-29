@@ -1,6 +1,6 @@
 {
   "name": "my-portfolio",
-  "description": "Personal portfolio of Avinash Chauhan — Quantitative Strategist & Mathematics Undergraduate at IISER Thiruvananthapuram. Built with Astro and TailwindCSS.",
+  "description": "Personal website of Avinash Chauhan, BS-MS student at IISER Thiruvananthapuram. Built with Astro and TailwindCSS.",
   "type": "module",
   "version": "3.0.0",
   "packageManager": "pnpm@9.0.0",

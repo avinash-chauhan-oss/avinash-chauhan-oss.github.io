@@ -1,59 +1,30 @@
 ---
 title: "Reinforcement Learning for Market Making"
-description: "Engineering a Soft Actor-Critic (SAC) agent to optimize bid-ask spreads in a simulated Limit Order Book (LOB)."
+description: "When does a learned market maker beat the best known formula, and when does it not?"
 pubDate: "Mar 01 2026"
-heroImage: "/post_img.webp"
-badge: "RL"
+updatedDate: "Dec 29, 2026"
+heroImage: "/img/market-making.webp"
+badge: "PREPRINT"
 ---
 
-## Overview
+A market maker offers to buy and sell the same asset all the time. It earns the gap between the two prices, but it takes a risk whenever it holds too much of the asset. There is a well-known formula for the best prices, and it works when its model of the market is right.
 
-In high-frequency and electronic trading, a market maker provides continuous liquidity by posting limit orders on both sides of the order book, capturing the bid-ask spread while managing the inherent inventory risk. Traditional stochastic control approaches—such as the classic **Avellaneda-Stoikov model**—rely on closed-form approximations and strict assumptions about order flow dynamics. 
+Many papers report that reinforcement learning beats such formulas. It is hard to know why, because the formula may simply have been a weak opponent. I wanted a cleaner test.
 
-To overcome these limitations, I engineered a **Soft Actor-Critic (SAC)** reinforcement learning agent designed to dynamically adjust optimal bid-ask spreads within a simulated Limit Order Book (LOB) under high stochastic volatility.
+## The idea
 
----
+I built a simulated market where the best possible strategy can be computed exactly with dynamic programming. Then I broke one assumption of the model at a time and compared three things: the formula, the learned strategy (PPO and SAC), and the true optimum.
 
-## 1. Problem Formulation & Environment Architecture
+## What I found
 
-The environment models a discrete-time continuous-state space where the agent interacts with simulated order flow dynamics:
+- **When the model is correct,** PPO matches the best strategy but never beats it.
+- **When the model is wrong in a way that changes the best strategy,** such as a hidden price signal or a badly estimated fill rate, PPO captures about 92% of the possible gain.
+- **When the possible gain is very small,** as with delays or price jumps, PPO gives no improvement, because its own error is larger than the gain.
 
-* **State Space ($S$):** Comprises mid-price returns, current inventory levels ($q$), order book imbalance metrics, and short-term volatility estimates.
-* **Action Space ($A$):** Continuous actions representing the relative distance (offsets) from the mid-price to place the bid ($\delta^b$) and ask ($\delta^a$) limits.
-* **Transition Dynamics:** Order execution probabilities are modeled using intensity functions that decay exponentially as a function of the distance from the prevailing mid-price.
+So the useful question is not whether RL beats the formula. It is whether there is anything left to gain.
 
----
+## Limits
 
-## 2. Managing Inventory Risk via Asymmetric Reward Functions
+The simulated traders do not react to the order book, and a strategy is only as good as the market it was trained in.
 
-Unchecked accumulation of directional inventory exposes a market maker to severe adverse selection and tail risk. To mitigate this, standard linear inventory penalties are insufficient during high volatility regimes. 
-
-* **Asymmetric Penalty Design:** The reward function incorporates a non-linear inventory penalty term that scales aggressively as the absolute inventory $|q|$ approaches position limits. 
-* **Drift Management:** By shaping the reward to heavily penalize holding skewed inventories during high volatility windows, the SAC agent learns to automatically lower one side of the spread (e.g., lowering the bid offset when long) to incentivize inventory liquidation.
-
----
-
-## 3. Why Soft Actor-Critic (SAC)?
-
-SAC is an off-policy actor-critic algorithm grounded in **maximum entropy reinforcement learning**. 
-* **Exploration vs. Exploitation:** The entropy maximization objective encourages the agent to explore diverse spread combinations, preventing premature convergence to suboptimal, static pricing policies.
-* **Sample Efficiency:** Leveraging a replay buffer allows the model to learn efficiently from historical market states, yielding stable policy updates suitable for continuous action spaces.
-
----
-
-## 4. Benchmarking Against Classical Avellaneda-Stoikov
-
-To evaluate the efficacy of the learned SAC policy, performance was benchmarked against the analytical Avellaneda-Stoikov baseline across multiple volatility regimes:
-
-| Performance Metric | Classical Avellaneda-Stoikov | Soft Actor-Critic (SAC) Agent |
-| :--- | :--- | :--- |
-| **Terminal PnL** | Baseline | $+14.2\%$ improvement |
-| **Max Inventory Drawdown** | Moderate risk exposure | Controlled via non-linear penalty |
-| **Sharpe Ratio** | Standard baseline | Higher risk-adjusted return |
-| **Adaptability to Volatility** | Rigid parameter tuning required | Dynamic, data-driven spread widening |
-
----
-
-## Conclusion & Next Steps
-
-The RL-driven market maker successfully adapts its quoting strategy dynamically, outperforming rigid analytical models when order flow imbalances deviate from normality. Future iterations will focus on scaling this framework to multi-asset LOB data and deploying transformer-based feature extractors for state representation.
+The preprint is on [SSRN](https://ssrn.com/abstract=7765341), and the code is on [GitHub](https://github.com/avinash-chauhan-oss/RL-for-Market-Making).
